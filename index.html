@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="A local-first sun and shade planner for courtyards, patios and outdoor seating.">
+  <title>ShadeShift Lab — Outdoor space studio</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="8" fill="currentColor"/><path d="M20 2v6m0 24v6M2 20h6m24 0h6M7 7l5 5m16 16 5 5M7 33l5-5m16-16 5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>ShadeShift <b>Lab</b></span></div>
+    <div class="top-actions"><span class="local"><i></i> Saved locally</span><button id="help" class="quiet"> <span aria-hidden="true">?</span> Guide</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow"><span class="dash"></span> OUTDOOR SPACE STUDIO</div><h1>Find the cool spots<span>.</span></h1><p>Sketch a courtyard, move the sun, and discover where shade lands.</p></div>
+      <div class="intro-art" aria-hidden="true"><svg viewBox="0 0 120 76"><path d="M7 65h106" stroke="#b8b4a8" stroke-width="1.5"/><path d="M19 64a41 41 0 0 1 82 0" fill="none" stroke="#d9a53d" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="60" cy="24" r="12" fill="#f4b83f"/><path d="M60 4v5m0 30v5M40 24h5m30 0h5M46 10l4 4m20 20 4 4m-28 0 4-4m20-20 4-4" stroke="#d39428" stroke-width="2" stroke-linecap="round"/><path d="M25 65l14-13 14 13m12 0 16-17 20 17" fill="#c4d5bd" stroke="#71967a" stroke-width="1.5"/></svg></div>
+    </section>
+    <div class="workspace">
+      <section class="studio card" aria-label="Courtyard studio">
+        <div class="card-head"><div><div class="eyebrow small">01 / PLAN VIEW</div><h2>Courtyard canvas</h2></div><button id="undo" class="outline" disabled>↶ Undo</button></div>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 800 420" role="img" aria-label="Interactive overhead courtyard plan. Select an object to edit it." tabindex="0"></svg>
+          <div class="map-hint">Select or drag objects</div>
+        </div>
+        <div class="legend"><span><i class="swatch sun"></i> Sunlit ground</span><span><i class="swatch shade"></i> Cast shade</span><span><i class="swatch tree"></i> Tree</span><span><i class="swatch seat"></i> Seat</span></div>
+        <div class="timeline">
+          <div class="time-head"><div><div class="eyebrow small">02 / SUN CLOCK</div><h2 id="timeLabel">1:00 PM</h2></div><button id="play" class="dark">▶ Play day</button></div>
+          <label class="sr" for="time">Solar time</label><input id="time" type="range" min="360" max="1080" step="5" value="780">
+          <div class="ticks"><span>6 AM</span><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span></div>
+          <div class="sun-readout" id="sunReadout"></div>
+          <div class="day-strip">
+            <div class="strip-head"><b>Seat shade throughout the day</b><span id="bestTime"></span></div>
+            <div id="hours" class="hours" aria-label="Choose an hourly time"></div>
+            <p class="muted">Each bar shows the share of seats in shade. Select an hour to inspect it.</p>
+          </div>
+        </div>
+      </section>
+      <aside class="side">
+        <section class="card panel">
+          <div class="eyebrow small">03 / LIVE REPORT</div><h2>Shade snapshot</h2>
+          <div class="metric"><div class="ring" id="ring"><strong id="percent">0%</strong></div><div><b>Ground in shade</b><p id="metricText">At the selected time</p></div></div>
+          <div class="seat-report"><span class="mini-icon">✳</span><div><b id="seatCount">0 of 0 seats shaded</b><p id="seatAdvice"></p></div></div>
+        </section>
+        <section class="card panel">
+          <div class="eyebrow small">04 / OBJECT LIBRARY</div><h2>Add to the plan</h2>
+          <div class="add-grid">
+            <button data-add="tree"><span class="object-icon tree-icon">♣</span>Tree</button>
+            <button data-add="building"><span class="object-icon building-icon">▧</span>Building</button>
+            <button data-add="seat"><span class="object-icon seat-icon">◉</span>Seat</button>
+          </div>
+          <div id="editor" class="editor"></div>
+        </section>
+        <section class="card panel settings">
+          <div class="eyebrow small">05 / SITE SETTINGS</div><h2>Sun conditions</h2>
+          <label>Latitude <span id="latValue"></span><input id="latitude" type="range" min="-65" max="65" step="1" value="40"></label>
+          <label for="date">Date</label><input id="date" type="date">
+          <p class="muted">Times use local solar time. North is up on the plan.</p>
+        </section>
+        <section class="card panel files">
+          <h2>Plan files</h2><p class="muted">Keep a copy or load a saved courtyard.</p>
+          <div class="file-actions"><button id="export" class="outline">↓ Export</button><button id="import" class="outline">↑ Import</button></div>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="reset" class="text-btn">Restore sample plan</button>
+        </section>
+      </aside>
+    </div>
+    <footer>ShadeShift Lab <span>·</span> A conceptual planning tool. Verify on site before making safety or construction decisions.</footer>
+  </main>
+  <dialog id="guide"><div class="dialog-body"><div class="eyebrow small">FIELD GUIDE</div><h2>Using ShadeShift</h2><p>Drag objects around the plan or select one to edit its dimensions. Add trees, buildings and seats from the object library.</p><p>Move the sun clock or play the day to see changing shadows. Set latitude and date to explore seasonal differences. The ring estimates shaded ground using a sampling grid.</p><p>Export a JSON file to share or back up your plan. Changes are saved in this browser when local storage is available. One grid square represents 2 meters.</p><p class="muted">The model assumes flat ground, true north up, opaque objects and a clear sky. Trees use a simplified canopy. Solar time differs from clock time.</p><button class="dark" id="closeGuide">Got it</button></div></dialog>
+  <dialog id="confirmReset"><div class="dialog-body"><h2>Restore the sample?</h2><p>Your current plan will be replaced. You can undo this change.</p><div class="file-actions"><button id="cancelReset" class="outline">Cancel</button><button id="doReset" class="dark">Restore sample</button></div></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="solar.js"></script><script src="app.js"></script>
+</body>
+</html>
